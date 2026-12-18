@@ -1,0 +1,32 @@
+<div class="page-content">
+  <div class="page-heading">
+    <div>
+      <p class="page-eyebrow">OVERVIEW</p>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">A live snapshot of your learning management system.</p>
+    </div>
+    <button class="btn btn-secondary" type="button" (click)="loadSummary()" [disabled]="loading">↻ Refresh data</button>
+  </div>
+
+  <div class="notice error" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="notice info" *ngIf="loading">Loading the latest LMS data…</div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-top"><span>Total courses</span><span class="stat-icon">▣</span></div><div class="stat-value">{{ courseCount }}</div><div class="stat-note">Courses in the catalog</div></div>
+    <div class="stat-card"><div class="stat-top"><span>Total lessons</span><span class="stat-icon">▤</span></div><div class="stat-value">{{ lessonCount }}</div><div class="stat-note">Learning materials available</div></div>
+    <div class="stat-card"><div class="stat-top"><span>Enrollments</span><span class="stat-icon">⇄</span></div><div class="stat-value">{{ enrollmentCount }}</div><div class="stat-note">Course registrations</div></div>
+    <div class="stat-card"><div class="stat-top"><span>Users</span><span class="stat-icon">♙</span></div><div class="stat-value">{{ userCount }}</div><div class="stat-note">Registered accounts</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header"><div><h2 class="panel-title">Workspace shortcuts</h2><p class="panel-description">Jump directly to the area you want to manage.</p></div></div>
+    <div class="panel-body">
+      <div class="quick-grid">
+        <a class="quick-link" routerLink="/courses"><span class="quick-icon">▣</span><span><strong>Manage courses</strong><span>Create, update and organize courses.</span></span></a>
+        <a class="quick-link" routerLink="/lessons"><span class="quick-icon">▤</span><span><strong>Manage lessons</strong><span>Maintain lesson content and course links.</span></span></a>
+        <a class="quick-link" routerLink="/enrollments"><span class="quick-icon">⇄</span><span><strong>Manage enrollments</strong><span>Review course and user registrations.</span></span></a>
+        <a class="quick-link" routerLink="/users"><span class="quick-icon">♙</span><span><strong>Manage users</strong><span>Create accounts and manage user roles.</span></span></a>
+      </div>
+    </div>
+  </div>
+</div>

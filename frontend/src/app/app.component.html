@@ -1,0 +1,45 @@
+<ng-container *ngIf="isLoginPage; else dashboardLayout">
+  <router-outlet></router-outlet>
+</ng-container>
+
+<ng-template #dashboardLayout>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="sidebar-brand" routerLink="/dashboard">
+        <span class="sidebar-brand-mark">BUC</span>
+        <span><strong>Learning Hub</strong><small>Management system</small></span>
+      </a>
+
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="side-nav">
+        <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"><span class="nav-symbol">⌂</span>Dashboard</a>
+      </nav>
+
+      <div class="nav-caption">ACADEMIC</div>
+      <nav class="side-nav">
+        <a routerLink="/courses" routerLinkActive="active"><span class="nav-symbol">▣</span>Courses</a>
+        <a routerLink="/lessons" routerLinkActive="active"><span class="nav-symbol">▤</span>Lessons</a>
+        <a routerLink="/enrollments" routerLinkActive="active"><span class="nav-symbol">⇄</span>Enrollments</a>
+      </nav>
+
+      <div class="nav-caption">ADMINISTRATION</div>
+      <nav class="side-nav">
+        <a routerLink="/users" routerLinkActive="active"><span class="nav-symbol">♙</span>Users</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help"><span class="help-dot"></span><span><strong>API connection</strong><small>localhost:8081</small></span></div>
+        <button class="logout-button" type="button" (click)="logout()"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><span class="topbar-kicker">BUC · LEARNING MANAGEMENT</span><strong>Admin workspace</strong></div>
+        <div class="topbar-user"><span class="avatar">A</span><span><strong>Administrator</strong><small>Management portal</small></span></div>
+      </header>
+      <router-outlet></router-outlet>
+      <footer class="app-footer"><span>BUC Learning Hub</span><span>Learning management workspace</span></footer>
+    </main>
+  </div>
+</ng-template>

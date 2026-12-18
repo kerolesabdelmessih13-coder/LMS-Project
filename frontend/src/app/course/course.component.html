@@ -1,0 +1,28 @@
+<div class="page-content">
+  <div class="page-heading"><div><p class="page-eyebrow">ACADEMIC CATALOG</p><h1 class="page-title">Courses</h1><p class="page-subtitle">Create and maintain the courses available in your LMS.</p></div><button class="btn btn-secondary" type="button" (click)="getCourseData()" [disabled]="loading">↻ Refresh</button></div>
+  <div class="notice success" *ngIf="successMessage">{{ successMessage }}</div><div class="notice error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="panel"><div class="panel-header"><div><h2 class="panel-title">Create a course</h2><p class="panel-description">Add a new course to the academic catalog.</p></div><span class="id-pill">NEW COURSE</span></div>
+    <div class="panel-body"><div class="form-grid three">
+      <div class="field"><label>COURSE NAME</label><input class="input" type="text" placeholder="e.g. Machine Learning" [(ngModel)]="newCourse.courseName"></div>
+      <div class="field"><label>DESCRIPTION</label><input class="input" type="text" placeholder="Short course description" [(ngModel)]="newCourse.description"></div>
+      <div class="field"><label>INSTRUCTOR</label><input class="input" type="text" placeholder="Instructor name" [(ngModel)]="newCourse.instructor"></div>
+    </div><div class="form-actions"><button class="btn btn-primary" type="button" (click)="createCourse(newCourse)" [disabled]="loading">＋ Create course</button><button class="btn btn-secondary" type="button" (click)="newCourse = emptyCourse()">Clear fields</button></div></div>
+  </div>
+
+  <div class="panel" *ngIf="editing"><div class="panel-header"><div><h2 class="panel-title">Update course #{{ selectedCourse.id }}</h2><p class="panel-description">Change the course details and save your updates.</p></div><button class="btn btn-secondary btn-small" type="button" (click)="cancelEdit()">Close</button></div>
+    <div class="panel-body"><div class="form-grid three">
+      <div class="field"><label>COURSE NAME</label><input class="input" [(ngModel)]="selectedCourse.courseName"></div>
+      <div class="field"><label>DESCRIPTION</label><input class="input" [(ngModel)]="selectedCourse.description"></div>
+      <div class="field"><label>INSTRUCTOR</label><input class="input" [(ngModel)]="selectedCourse.instructor"></div>
+    </div><div class="form-actions"><button class="btn btn-primary" type="button" (click)="updateCourse(selectedCourse.id, selectedCourse)" [disabled]="loading">Save changes</button><button class="btn btn-secondary" type="button" (click)="cancelEdit()">Cancel</button></div></div>
+  </div>
+
+  <div class="panel"><div class="panel-header"><div><h2 class="panel-title">Course directory</h2><p class="panel-description">{{ listOfCourses.length }} course(s) shown.</p></div><span class="id-pill">GET ALL · GET BY ID · PAGINATION</span></div>
+    <div class="toolbar"><div class="toolbar-group"><input class="search-input" type="number" min="1" placeholder="Find course by ID" [(ngModel)]="searchId" (keyup.enter)="findCourseById()"><button class="btn btn-secondary btn-small" type="button" (click)="findCourseById()">Find</button><button class="btn btn-text" type="button" (click)="showAllCourses()">Show all</button></div><div class="toolbar-group"><button class="btn btn-secondary btn-small" type="button" (click)="loadPage(0)">Use pagination</button></div></div>
+    <div class="loading-line" *ngIf="loading">Loading courses…</div>
+    <div class="table-wrap" *ngIf="!loading && listOfCourses.length"><table class="data-table"><thead><tr><th>ID</th><th>Course name</th><th>Description</th><th>Instructor</th><th>Actions</th></tr></thead><tbody><tr *ngFor="let course of listOfCourses"><td><span class="id-pill">{{ course.id }}</span></td><td><strong>{{ course.courseName }}</strong></td><td>{{ course.description }}</td><td>{{ course.instructor }}</td><td><div class="row-actions"><button class="btn btn-secondary btn-small" type="button" (click)="selectCourse(course)">Edit</button><button class="btn btn-danger btn-small" type="button" (click)="deleteCourse(course.id)">Delete</button></div></td></tr></tbody></table></div>
+    <div class="empty-state" *ngIf="!loading && !listOfCourses.length"><div class="empty-icon">▣</div><strong>No courses to display</strong><span>Create a course or clear the current search.</span></div>
+    <div class="pagination" *ngIf="isPaginated"><span>Page {{ pageNumber + 1 }} of {{ totalPages || 1 }}</span><div class="pagination-actions"><button class="btn btn-secondary btn-small" type="button" (click)="loadPage(pageNumber - 1)" [disabled]="pageNumber <= 0 || loading">Previous</button><button class="btn btn-secondary btn-small" type="button" (click)="loadPage(pageNumber + 1)" [disabled]="pageNumber + 1 >= totalPages || loading">Next</button></div></div>
+  </div>
+</div>
